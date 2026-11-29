@@ -1,0 +1,9 @@
+# Generated output and local environments; existing tracked dependencies remain untouched until cutover.
+dist/
+portfolio_site/build/
+.venv/
+.pydeps/
+__pycache__/
+
+# Vite regenerates its development cache locally.
+node_modules/.vite/
