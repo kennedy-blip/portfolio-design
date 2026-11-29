@@ -1,4 +1,5 @@
 import path from "path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -10,7 +11,13 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile()],
+  plugins: [react(), tailwindcss(), viteSingleFile(), {
+    name: "build-python-portfolio",
+    apply: "build",
+    closeBundle() {
+      execFileSync(process.execPath, [path.resolve(__dirname, "scripts/build_portfolio.mjs")], { stdio: "inherit" });
+    },
+  }],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
